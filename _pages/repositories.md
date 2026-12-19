@@ -11,7 +11,8 @@ nav_order: 4
 {% assign huggingface_groups = site.data.repositories.huggingface_groups %}
 {% assign huggingface_repos = site.data.repositories.huggingface_repos %}
 {% assign github_repos = site.data.repositories.github_repos %}
-{% assign total_repositories = huggingface_repos.size | plus: github_repos.size %}
+{% assign pypi_packages = site.data.repositories.pypi_packages %}
+{% assign total_resources = huggingface_repos.size | plus: github_repos.size | plus: pypi_packages.size %}
 
 <div class="repo-layout">
   <div class="repo-overview">
@@ -23,12 +24,12 @@ nav_order: 4
     <a class="repo-section-link" href="#git-repositories">
       <span class="repo-section-link__kicker">Section 2</span>
       <strong class="repo-section-link__title">Git</strong>
-      <span class="repo-section-link__meta">{{ github_repos.size }} selected repositories plus GitHub profile context</span>
+      <span class="repo-section-link__meta">{{ github_repos.size }} selected repositories and {{ pypi_packages.size }} PyPI packages</span>
     </a>
   </div>
 
   <div class="repo-toolbar">
-    <label class="repo-toolbar__label" for="repo-search">Find a repository</label>
+    <label class="repo-toolbar__label" for="repo-search">Find a repository or package</label>
     <input
       class="repo-toolbar__input"
       id="repo-search"
@@ -37,7 +38,7 @@ nav_order: 4
       autocomplete="off"
       data-repo-search
     >
-    <p class="repo-toolbar__summary" data-repo-search-summary>Showing all {{ total_repositories }} repositories.</p>
+    <p class="repo-toolbar__summary" data-repo-search-summary>Showing all {{ total_resources }} repositories and packages.</p>
   </div>
 </div>
 
@@ -79,8 +80,26 @@ nav_order: 4
     <div>
       <h2>Git</h2>
       <p class="repo-section__copy">
-        GitHub profiles, recent activity, and selected repositories. GitHub does not expose a general repository download total, so this section keeps stars, forks, and language instead.
+        GitHub profiles, recent activity, selected repositories, and download counts for published Python packages.
       </p>
+    </div>
+  </div>
+
+  <div id="pypi-packages" class="repo-subsection js-repo-group">
+    <h3>PyPI packages</h3>
+    <div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-stretch">
+      {% for package in pypi_packages %}
+        {% assign package_name = package[0] %}
+        <div class="repo p-2">
+          <div class="repo-card js-repo-card" data-search="{{ package_name | replace: '-', ' ' }} pypi python package downloads">
+            <strong class="repo-card__title"><a href="https://pypi.org/project/{{ package_name }}/">{{ package_name }}</a></strong>
+            <div>
+              <small class="d-block mb-1">All-time PyPI downloads</small>
+              {% include repository/pypi_downloads.liquid package=package_name %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
     </div>
   </div>
 
@@ -241,8 +260,8 @@ nav_order: 4
 
       if (searchSummary) {
         searchSummary.textContent = query
-          ? `Showing ${visibleCount} matching repositories.`
-          : `Showing all ${searchableCards.length} repositories.`;
+          ? `Showing ${visibleCount} matching repositories and packages.`
+          : `Showing all ${searchableCards.length} repositories and packages.`;
       }
     }
 

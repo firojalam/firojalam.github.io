@@ -22,3 +22,5 @@ To overcome these challenges, we are introducing LLMeBench (LLM Effectiveness Be
 
 
 Please follow our git repo [LLMeBench](https://github.com/qcri/LLMeBench).
+
+[Install from PyPI](https://pypi.org/project/llmebench/) · {% include repository/pypi_downloads.liquid package="llmebench" %}

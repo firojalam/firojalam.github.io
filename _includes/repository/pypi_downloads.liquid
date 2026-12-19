@@ -1,0 +1,4 @@
+{% assign stats_url = site.data.repositories.pypi_packages[include.package] %}
+<a href="{{ stats_url | escape }}" target="_blank" rel="noopener noreferrer">
+  <img src="https://static.pepy.tech/badge/{{ include.package }}" alt="All-time PyPI downloads for {{ include.package }}" height="20">
+</a>

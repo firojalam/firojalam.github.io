@@ -1408,7 +1408,16 @@ footer.sticky-bottom {
           }
         }
         a.award.btn {
-          border-color: var(--global-highlight-color);
+          background-color: #fff4d1;
+          border-color: #d2a94e;
+          color: #533b0b;
+
+          &:hover,
+          &:focus-visible {
+            background-color: #ffe8a8;
+            border-color: #a97417;
+            color: #533b0b;
+          }
         }
       }
 

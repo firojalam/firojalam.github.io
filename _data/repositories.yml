@@ -4,6 +4,11 @@ github_users:
 
 repo_description_lines_max: 2
 
+pypi_packages:
+  llmebench: "https://pepy.tech/projects/llmebench?timeRange=threeMonths&category=version&includeCIDownloads=true&granularity=weekly&viewType=line&versions=Total%2C1.*"
+  nativqa-framework: "https://pepy.tech/projects/nativqa-framework?timeRange=threeMonths&category=version&includeCIDownloads=true&granularity=weekly&viewType=line&versions=Total%2C0.*"
+  omniscore: "https://pepy.tech/projects/omniscore?timeRange=threeMonths&category=version&includeCIDownloads=true&granularity=weekly&viewType=line&versions=Total%2C0.*"
+
 huggingface_groups:
   - name: Media Integrity Intelligence
     description: Datasets & models for factuality, checkworthiness, media bias, propaganda/persuasion, and hate -- across text, image, and multimodal LLM settings.

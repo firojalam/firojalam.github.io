@@ -16,7 +16,7 @@ The motivation is simple: most existing QA benchmarks are English-centric and di
 
 - **[MENASpeechBank](https://arxiv.org/abs/2602.07036)** — MENASpeechBank, a reference speech bank comprising about 18K high-quality utterances from 124 speakers spanning multiple MENA countries, covering English, Modern Standard Arabic (MSA), and regional Arabic varieties.
 - **[EverydayMMQA / OASIS](https://arxiv.org/abs/2510.06371)** — Multilingual and multimodal framework for culturally grounded spoken visual QA. [Resource page](https://nativqa.gitlab.io/resources/everydaymmqa/)
-- **[NativQA Framework](https://arxiv.org/abs/2504.05995)** — Create culturally and regionally aligned QA datasets for multilingual and multimodal model evaluation and tuning. [Framework on GitLab](https://gitlab.com/nativqa/nativqa-framework) · [Install from PyPI](https://pypi.org/project/nativqa-framework/)
+- **[NativQA Framework](https://arxiv.org/abs/2504.05995)** — Create culturally and regionally aligned QA datasets for multilingual and multimodal model evaluation and tuning. [Framework on GitLab](https://gitlab.com/nativqa/nativqa-framework) · [Install from PyPI](https://pypi.org/project/nativqa-framework/) · {% include repository/pypi_downloads.liquid package="nativqa-framework" %}
 - **[MultiNativQA](https://aclanthology.org/2025.findings-acl.770/)** — A multilingual natural QA benchmark with language coverage, regional scope, and topic distribution stats. [Dataset resources](https://nativqa.gitlab.io/resources/multinativqa/)
 - **[SpokenNativQA](https://www.isca-archive.org/interspeech_2025/alam25_interspeech.pdf)** — Multilingual everyday spoken queries for LLMs (Interspeech 2025).
 
